@@ -1,525 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Private Contact Viewer</title>
-    <!-- Load Tailwind CSS for styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Custom font */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Custom styles for file input */
-        input[type="file"]::file-selector-button {
-            background-color: #40a215;
-            color: white;
-            border: 0;
-            padding: 0.5rem 1rem;
-            border-radius: 0.375rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        input[type="file"]::file-selector-button:hover {
-            background-color: #40a215;
-        }
-        /* Style for the image placeholder */
-        .image-placeholder {
-            background-color: #e5e7eb; /* bg-gray-200 */
-            color: #9ca3af; /* text-gray-400 */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        /* Ensure images don't break the card layout */
-        .card-image {
-            width: 100%;
-            height: 16rem; /* 256px */
-            object-fit: cover;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Contact Viewer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    input[type="file"]::file-selector-button {
+      background-color: #40a215;
+      color: white;
+      border: 0;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    input[type="file"]::file-selector-button:hover {
+      background-color: #358b12;
+    }
+    .image-placeholder {
+      background-color: #e5e7eb;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-image {
+      width: 100%;
+      height: 16rem;
+      object-fit: cover;
+    }
+  </style>
 </head>
 <body class="bg-gray-100 min-h-screen p-4 sm:p-8">
-    <div class="max-w-7xl mx-auto">
-        
-        <header class="mb-8">
-            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Private Contact Directory</h1>
-            <p class="text-lg text-gray-600">Upload your CSV file to view and search contacts. All data stays on your computer.</p>
-        </header>
-        
-        <!-- Controls: File Upload and Search -->
-        <div class="bg-white p-6 rounded-lg shadow-md mb-8 sticky top-4 z-10">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <!-- File Upload -->
-                <div>
-                    <label for="csv-upload" class="block text-sm font-medium text-gray-700 mb-1">Upload CSV File</label>
-                    <input type="file" id="csv-upload" accept=".csv" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold">
-                    <p class="text-xs text-gray-500 mt-1">Tip: Save your Excel file as a .csv first.</p>
-                </div>
-                
-                <!-- Search Box -->
-                <div class="w-full sm:w-1/2 lg:w-1/3">
-                    <label for="search-box" class="block text-sm font-medium text-gray-700 mb-1">Search Contacts</label>
-                    <input type="search" id="search-box" placeholder="Search by name, email, etc..." class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-            </div>
-        </div>
+  <div class="max-w-7xl mx-auto">
+    <header class="mb-8">
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">CSV Directory</h1>
+      <p class="text-lg text-gray-600">Upload your CSV file to view and search contacts.</p>
+    </header>
 
-        <!-- Contact Cards Container -->
-        <div id="contacts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- Initial message -->
-            <div id="initial-message" class="col-span-full text-center py-12">
-                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l-3 3m3-3l3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.333-2.333 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-                </svg>
-                <h3 class="mt-2 text-xl font-semibold text-gray-900">Upload your file</h3>
-                <p class="mt-1 text-base text-gray-500">Your contact cards will appear here.</p>
-            </div>
-            <!-- Contact cards will be inserted here by JavaScript -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8 sticky top-4 z-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <label for="csv-upload" class="block text-sm font-medium text-gray-700 mb-1">Upload CSV File</label>
+          <input type="file" id="csv-upload" accept=".csv" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold">
+          <p class="text-xs text-gray-500 mt-1">Tip: Save your Excel file as a .csv first.</p>
         </div>
+        <div class="w-full sm:w-1/2 lg:w-1/3">
+          <label for="search-box" class="block text-sm font-medium text-gray-700 mb-1">Search Contacts</label>
+          <input type="search" id="search-box" placeholder="Search by name, email, etc..." class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+      </div>
     </div>
 
-    <script>
-        const fileUpload = document.getElementById('csv-upload');
-        const searchBox = document.getElementById('search-box');
-        const contactsContainer = document.getElementById('contacts-container');
-        const initialMessage = document.getElementById('initial-message');
-        
-        let allContacts = []; // Store all parsed contacts
-        
-        // 1. Listen for file upload
-        fileUpload.addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            if (!file) {
-                return;
-            }
-            
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const csvText = e.target.result;
-                allContacts = parseCSV(csvText);
-                displayContacts(allContacts);
-                searchBox.value = '';
-            };
-            reader.readAsText(file);
-        });
-        
-        // 2. Listen for search input
-        searchBox.addEventListener('input', (event) => {
-            const searchTerm = event.target.value.toLowerCase();
-            if (!allContacts.length) return;
-            const filteredContacts = allContacts.filter(contact => {
-                return Object.values(contact).some(value =>
-                    String(value).toLowerCase().includes(searchTerm)
-                );
-            });
-            displayContacts(filteredContacts);
-        });
-        
-        /**
-         * Parses CSV text into an array of objects.
-         */
-        function parseCSV(csvText) {
-            try {
-                const lines = csvText.trim().split(/\r?\n/);
-                if (lines.length < 2) return [];
-                
-                const parseCsvLine = (line) => {
-                    const values = [];
-                    let current = '';
-                    let inQuote = false;
-                    for (let i = 0; i < line.length; i++) {
-                        const char = line[i];
-                        if (char === '"' && (i === 0 || line[i-1] !== '\\')) { // Handle escaped quotes if needed, simplified here
-                            inQuote = !inQuote;
-                        } else if (char === ',' && !inQuote) {
-                            values.push(current.trim());
-                            current = '';
-                        } else {
-                            current += char;
-                        }
-                    }
-                    values.push(current.trim());
-                    return values.map(v => v.replace(/^"(.*)"$/, '$1').replace(/""/g, '"')); // Handle "" escape for quotes
-                };
-
-                const headers = parseCsvLine(lines[0]);
-                const contacts = [];
-                
-                for (let i = 1; i < lines.length; i++) {
-                    if (lines[i].trim() === '') continue;
-                    const values = parseCsvLine(lines[i]);
-                    
-                    if (values.length === headers.length) {
-                        const contact = {};
-                        headers.forEach((header, index) => {
-                            contact[header] = values[index];
-                        });
-                        contacts.push(contact);
-                    }
-                }
-                return contacts;
-            } catch (error) {
-                console.error("Error parsing CSV:", error);
-                contactsContainer.innerHTML = '<p class="text-red-500 col-span-full">Error: Could not parse CSV file. Please check the file format.</p>';
-                return [];
-            }
-        }
-        
-        /**
-         * Converts a Google Drive sharing link to a direct embeddable link.
-         */
-        function convertGoogleDriveLink(url) {
-            if (!url) return null;
-            let fileId = null;
-            // Regex for standard sharing link: .../file/d/FILE_ID/view...
-            let match = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-            if (match && match[1]) {
-                fileId = match[1];
-            } else {
-                // Regex for user content link: .../d/FILE_ID
-                match = url.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
-                if (match && match[1]) {
-                    fileId = match[1];
-                }
-            }
-            
-            if (fileId) {
-                // Use the lh3.googleusercontent.com domain for direct embedding
-                return `https://lh3.googleusercontent.com/d/${fileId}`;
-            }
-            return null; // Return null if no valid ID was found
-        }
-
-        /**
-         * Returns an SVG icon string based on the field key.
-         */
-        function getIconForField(key) {
-            const lowerKey = key.toLowerCase();
-            if (lowerKey.includes('email')) {
-                return `<svg class...><path.../></svg>`; // Icon path
-            }
-            if (lowerKey.includes('phone') || lowerKey.includes('mobile')) {
-                return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.211-.998-.582-1.36-1.124-1.124-2.83-1.124-3.955 0l-1.12 1.12c-1.253 1.253-3.276 1.253-4.529 0l-1.12-1.12c-1.124-1.124-1.124-2.83 0-3.955l1.12-1.12c1.253-1.253 1.253-3.276 0-4.529l-1.12-1.12c-1.124-1.124-2.83-1.124-3.955 0L3.13 4.87C1.905 6.095 1.905 7.97 3.13 9.195l.002.002z" transform="scale(0.8) translate(3, 3)" /></svg>`;
-            }
-            if (lowerKey.includes('email')) {
-                return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.125 1.964l-7.5 4.5a2.25 2.25 0 01-2.25 0l-7.5-4.5A2.25 2.25 0 013 6.993v-.243" /></svg>`;
-            }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Private Contact Viewer</title>
-    <!-- Load Tailwind CSS for styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Custom font */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Custom styles for file input */
-        input[type="file"]::file-selector-button {
-            background-color: #40a215;
-            color: white;
-            border: 0;
-            padding: 0.5rem 1rem;
-            border-radius: 0.375rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        input[type="file"]::file-selector-button:hover {
-            background-color: #40a215;
-        }
-        /* Style for the image placeholder */
-        .image-placeholder {
-            background-color: #e5e7eb; /* bg-gray-200 */
-            color: #9ca3af; /* text-gray-400 */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        /* Ensure images don't break the card layout */
-        .card-image {
-            width: 100%;
-            height: 16rem; /* 256px */
-            object-fit: cover;
-        }
-    </style>
-</head>
-<body class="bg-gray-100 min-h-screen p-4 sm:p-8">
-    <div class="max-w-7xl mx-auto">
-        
-        <header class="mb-8">
-            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Private Contact Directory</h1>
-            <p class="text-lg text-gray-600">Upload your CSV file to view and search contacts. All data stays on your computer.</p>
-        </header>
-        
-        <!-- Controls: File Upload and Search -->
-        <div class="bg-white p-6 rounded-lg shadow-md mb-8 sticky top-4 z-10">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <!-- File Upload -->
-                <div>
-                    <label for="csv-upload" class="block text-sm font-medium text-gray-700 mb-1">Upload CSV File</label>
-                    <input type="file" id="csv-upload" accept=".csv" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold">
-                    <p class="text-xs text-gray-500 mt-1">Tip: Save your Excel file as a .csv first.</p>
-                </div>
-                
-                <!-- Search Box -->
-                <div class="w-full sm:w-1/2 lg:w-1/3">
-                    <label for="search-box" class="block text-sm font-medium text-gray-700 mb-1">Search Contacts</label>
-                    <input type="search" id="search-box" placeholder="Search by name, email, etc..." class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact Cards Container -->
-        <div id="contacts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- Initial message -->
-            <div id="initial-message" class="col-span-full text-center py-12">
-                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l-3 3m3-3l3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.333-2.333 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-                </svg>
-                <h3 class="mt-2 text-xl font-semibold text-gray-900">Upload your file</h3>
-                <p class="mt-1 text-base text-gray-500">Your contact cards will appear here.</p>
-            </div>
-            <!-- Contact cards will be inserted here by JavaScript -->
-        </div>
+    <div id="contacts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div id="initial-message" class="col-span-full text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l-3 3m3-3l3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.333-2.333 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+        </svg>
+        <h3 class="mt-2 text-xl font-semibold text-gray-900">Upload your file</h3>
+        <p class="mt-1 text-base text-gray-500">Your contact cards will appear here.</p>
+      </div>
     </div>
+  </div>
 
-    <script>
-        const fileUpload = document.getElementById('csv-upload');
-        const searchBox = document.getElementById('search-box');
-        const contactsContainer = document.getElementById('contacts-container');
-        const initialMessage = document.getElementById('initial-message');
-        
-        let allContacts = []; // Store all parsed contacts
-        
-        // 1. Listen for file upload
-        fileUpload.addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            if (!file) {
-                return;
-            }
-            
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const csvText = e.target.result;
-                allContacts = parseCSV(csvText);
-                displayContacts(allContacts);
-                searchBox.value = '';
-            };
-            reader.readAsText(file);
-        });
-        
-        // 2. Listen for search input
-        searchBox.addEventListener('input', (event) => {
-            const searchTerm = event.target.value.toLowerCase();
-            if (!allContacts.length) return;
-            const filteredContacts = allContacts.filter(contact => {
-                return Object.values(contact).some(value =>
-                    String(value).toLowerCase().includes(searchTerm)
-                );
-            });
-            displayContacts(filteredContacts);
-        });
-        
-        /**
-         * Parses CSV text into an array of objects.
-         */
-        function parseCSV(csvText) {
-            try {
-                const lines = csvText.trim().split(/\r?\n/);
-                if (lines.length < 2) return [];
-                
-                const parseCsvLine = (line) => {
-                    const values = [];
-                    let current = '';
-                    let inQuote = false;
-                    for (let i = 0; i < line.length; i++) {
-                        const char = line[i];
-                        if (char === '"' && (i === 0 || line[i-1] !== '\\')) { // Handle escaped quotes if needed, simplified here
-                            inQuote = !inQuote;
-                        } else if (char === ',' && !inQuote) {
-                            values.push(current.trim());
-                            current = '';
-                        } else {
-                            current += char;
-                        }
-                    }
-                    values.push(current.trim());
-                    return values.map(v => v.replace(/^"(.*)"$/, '$1').replace(/""/g, '"')); // Handle "" escape for quotes
-                };
+  <script>
+    const fileUpload = document.getElementById('csv-upload');
+    const searchBox = document.getElementById('search-box');
+    const contactsContainer = document.getElementById('contacts-container');
+    const initialMessage = document.getElementById('initial-message');
+    let allContacts = [];
 
-                const headers = parseCsvLine(lines[0]);
-                const contacts = [];
-                
-                for (let i = 1; i < lines.length; i++) {
-                    if (lines[i].trim() === '') continue;
-                    const values = parseCsvLine(lines[i]);
-                    
-                    if (values.length === headers.length) {
-                        const contact = {};
-                        headers.forEach((header, index) => {
-                            contact[header] = values[index];
-                        });
-                        contacts.push(contact);
-                    }
-                }
-                return contacts;
-            } catch (error) {
-                console.error("Error parsing CSV:", error);
-                contactsContainer.innerHTML = '<p class="text-red-500 col-span-full">Error: Could not parse CSV file. Please check the file format.</p>';
-                return [];
-            }
-        }
-        
-        /**
-         * Converts a Google Drive sharing link to a direct embeddable link.
-         */
-        function convertGoogleDriveLink(url) {
-            if (!url) return null;
-            let fileId = null;
-            // Regex for standard sharing link: .../file/d/FILE_ID/view...
-            let match = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-            if (match && match[1]) {
-                fileId = match[1];
+    fileUpload.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const csvText = e.target.result;
+        allContacts = parseCSV(csvText);
+        displayContacts(allContacts);
+        searchBox.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    searchBox.addEventListener('input', (event) => {
+      const searchTerm = event.target.value.toLowerCase();
+      if (!allContacts.length) return;
+      const filteredContacts = allContacts.filter(contact => {
+        return Object.values(contact).some(value =>
+          String(value).toLowerCase().includes(searchTerm)
+        );
+      });
+      displayContacts(filteredContacts);
+    });
+
+    function parseCSV(csvText) {
+      try {
+        const lines = csvText.trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+        const parseCsvLine = (line) => {
+          const values = [];
+          let current = '';
+          let inQuote = false;
+          for (let i = 0; i < line.length; i++) {
+            const char = line[i];
+            if (char === '"' && (i === 0 || line[i - 1] !== '\\')) {
+              inQuote = !inQuote;
+            } else if (char === ',' && !inQuote) {
+              values.push(current.trim());
+              current = '';
             } else {
-                // Regex for user content link: .../d/FILE_ID
-                match = url.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
-                if (match && match[1]) {
-                    fileId = match[1];
-                }
+              current += char;
             }
-            
-            if (fileId) {
-                // Use the lh3.googleusercontent.com domain for direct embedding
-                return `https://lh3.googleusercontent.com/d/${fileId}`;
-            }
-            return null; // Return null if no valid ID was found
-        }
-
-        /**
-         * Returns an SVG icon string based on the field key.
-         */
-        function getIconForField(key) {
-            const lowerKey = key.toLowerCase();
-            if (lowerKey.includes('email')) {
-                return `<svg class...><path.../></svg>`; // Icon path
-            }
-            if (lowerKey.includes('phone') || lowerKey.includes('mobile')) {
-                return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.211-.998-.582-1.36-1.124-1.124-2.83-1.124-3.955 0l-1.12 1.12c-1.253 1.253-3.276 1.253-4.529 0l-1.12-1.12c-1.124-1.124-1.124-2.83 0-3.955l1.12-1.12c1.253-1.253 1.253-3.276 0-4.529l-1.12-1.12c-1.124-1.124-2.83-1.124-3.955 0L3.13 4.87C1.905 6.095 1.905 7.97 3.13 9.195l.002.002z" transform="scale(0.8) translate(3, 3)" /></svg>`;
-            }
-            if (lowerKey.includes('email')) {
-                return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.125 1.964l-7.5 4.5a2.25 2.25 0 01-2.25 0l-7.5-4.5A2.25 2.25 0 013 6.993v-.243" /></svg>`;
-            }
-            if (lowerKey.includes('department')) {
-                 return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M8.25 21h7.5M12 3v18M12 21h-1.5m1.5 0h1.5M4.5 12h15m-15 0h-1.5m1.5 0h1.5" /></svg>`;
-            }
-            // Default: generic info/text icon
-            return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
-        }
-
-        /**
-         * Displays contact cards in the container.
-         */
-        function displayContacts(contacts) {
-            contactsContainer.innerHTML = ''; 
-            
-            if (contacts.length === 0 && allContacts.length > 0) {
-                contactsContainer.innerHTML = '<p class="text-gray-600 col-span-full text-center">No contacts match your search.</p>';
-                return;
-            }
-            if (contacts.length === 0) {
-                contactsContainer.appendChild(initialMessage);
-                return;
-            }
-
-            // --- The specific fields you requested ---
-            // Note: These must match the headers in your CSV file exactly (case-sensitive).
-            const nameField = 'Name';
-            const pictureField = 'Picture';
-            const fieldsToShow = [
-                'Department', 
-                'Matric Number', 
-                'Phone Number', 
-                'Email Address', 
-                'Business Idea', 
-                'Goals', 
-                'Why', 
-                'Want'
-            ];
-            // ---
-
-            contacts.forEach(contact => {
-                const card = document.createElement('div');
-                card.className = 'bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transform hover:scale-105 transition-transform duration-200 ease-in-out';
-                
-                let cardHTML = '';
-                
-                // 1. Add Image
-                const gdriveLink = contact[pictureField];
-                const embedUrl = convertGoogleDriveLink(gdriveLink);
-                
-                if (embedUrl) {
-                    cardHTML += `
-                        <img 
-                            src="${embedUrl}" 
-                            alt="${contact[nameField] || 'Profile Picture'}" 
-                            class="card-image"
-                            onerror="this.parentElement.innerHTML = this.parentElement.nextElementSibling.innerHTML; this.remove();" 
-                        >
-                        <!-- Fallback placeholder in case image load fails -->
-                        <div class="hidden">
-                            <div class="card-image image-placeholder">
-                                <svg class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" /></svg>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    // Show placeholder if no link
-                    cardHTML += `
-                        <div class="card-image image-placeholder">
-                            <svg class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" /></svg>
-                        </div>
-                    `;
-                }
-
-                // 2. Add Name
-                const name = contact[nameField] || 'No Name';
-                cardHTML += `<div class="p-6">`; // Start padding for content
-                cardHTML += `
-                    <h2 class="text-2xl font-bold text-indigo-700 mb-4 truncate" title="${name}">${name}</h2>
-                    <div class="space-y-3">
-                `;
-                
-                // 3. Add Other Fields
-                fieldsToShow.forEach(key => {
-                    const value = contact[key];
-                    if (value) { // Only show if the value exists
-                        const icon = getIconForField(key);
-                        cardHTML += `
-                            <div class="flex items-start">
-                                ${icon}
-                                <div class="w-full overflow-hidden">
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">${key}</p>
-                                    <p class="text-sm text-gray-900 break-words">${value}</p>
-                                </div>
-                            </div>
-                        `;
-                    }
-                });
-                
-                cardHTML += `
-                        </div>
-                    </div>
-                </div>`; // Close padding and card
-                
-                card.innerHTML = cardHTML;
-                contactsContainer.appendChild(card);
+          }
+          values.push(current.trim());
+          return values.map(v => v.replace(/^"(.*)"$/, '$1').replace(/""/g, '"'));
+        };
+        const headers = parseCsvLine(lines[0]);
+        const contacts = [];
+        for (let i = 1; i < lines.length; i++) {
+          if (lines[i].trim() === '') continue;
+          const values = parseCsvLine(lines[i]);
+          if (values.length === headers.length) {
+            const contact = {};
+            headers.forEach((header, index) => {
+              contact[header] = values[index];
             });
+            contacts.push(contact);
+          }
         }
-    </script>
+        return contacts;
+      } catch (error) {
+        console.error("Error parsing CSV:", error);
+        contactsContainer.innerHTML = '<p class="text-red-500 col-span-full">Error: Could not parse CSV file. Please check the file format.</p>';
+        return [];
+      }
+    }
+
+    function convertGoogleDriveLink(url) {
+      if (!url) return null;
+      let match = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://lh3.googleusercontent.com/d/${match[1]}`;
+      }
+      match = url.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://lh3.googleusercontent.com/d/${match[1]}`;
+      }
+      return null;
+    }
+
+    function getIconForField(key) {
+      const lowerKey = key.toLowerCase();
+      if (lowerKey.includes('phone') || lowerKey.includes('mobile')) {
+        return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.211-.998-.582-1.36-1.124-1.124-2.83-1.124-3.955 0l-1.12 1.12c-1.253 1.253-3.276 1.253-4.529 0l-1.12-1.12c-1.124-1.124-1.124-2.83 0-3.955l1.12-1.12c1.253-1.253 1.253-3.276 0-4.529l-1.12-1.12c-1.124-1.124-2.83-1.124-3.955 0L3.13 4.87C1.905 6.095 1.905 7.97 3.13 9.195l.002.002z" transform="scale(0.8) translate(3, 3)" /></svg>`;
+      }
+      if (lowerKey.includes('email')) {
+        return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.125 1.964l-7.5 4.5a2.25 2.25 0 01-2.25 0l-7.5-4.5A2.25 2.25 0 013 6.993v-.243" /></svg>`;
+      }
+      if (lowerKey.includes('department')) {
+        return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M8.25 21h7.5M12 3v18M12 21h-1.5m1.5 0h1.5M4.5 12h15m-15 0h-1.5m1.5 0h1.5" /></svg>`;
+      }
+      return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+    }
+
+    function displayContacts(contacts) {
+      contactsContainer.innerHTML = '';
+      if (contacts.length === 0 && allContacts.length > 0) {
+        contactsContainer.innerHTML = '<p class="text-gray-600 col-span-full text-center">No contacts match your search.</p>';
+        return;
+      }
+      if (contacts.length === 0) {
+        contactsContainer.appendChild(initialMessage);
+        return;
+      }
+
+      const nameField = 'Name';
+      const pictureField = 'Picture';
+      const fieldsToShow = ['Department', 'Matric Number', 'Phone Number', 'Email Address', 'Business Idea', 'Goals', 'Why', 'Want'];
+
+      contacts.forEach(contact => {
+        const card = document.createElement('div');
+        card.className = 'bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transform hover:scale-105 transition-transform duration-200 ease-in-out';
+        let cardHTML = '';
+
+        const gdriveLink = contact[pictureField];
+        const embedUrl = convertGoogleDriveLink(gdriveLink);
+
+        if (embedUrl) {
+          cardHTML += `<img src="${embedUrl}" alt="${contact[nameField] || 'Profile Picture'}" class="card-image" onerror="this.parentElement.innerHTML = this.parentElement.nextElementSibling.innerHTML; this.remove();">
+          <div class="hidden">
+            <div class="card-image image-placeholder">
+              <svg class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" /></svg>
+            </div>
+          </div>`;
+        } else {
+          cardHTML += `<div class="card-image image-placeholder">
+            <svg class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" /></svg>
+          </div>`;
+        }
+
+        const name = contact[nameField] || 'No Name';
+        cardHTML += `<div class="p-6"><h2 class="text-2xl font-bold text-indigo-700 mb-4 truncate" title="${name}">${name}</h2><div class="space-y-3">`;
+        fieldsToShow.forEach(key => {
+          const value = contact[key];
+          if (value) {
+            const icon = getIconForField(key);
+            cardHTML += `<div class="flex items-start">${icon}<div class="w-full overflow-hidden"><p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">${key}</p><p class="text-sm text-gray-900 break-words">${value}</p></div></div>`;
+          }
+        });
+        cardHTML += `</div></div></div>`;
+        card.innerHTML = cardHTML;
+        contactsContainer.appendChild(card);
+      });
+    }
+  </script>
 </body>
-</html>￼Enter
+          </html>            
