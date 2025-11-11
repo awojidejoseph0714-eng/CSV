@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Private Contact Viewer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -33,39 +33,55 @@
       height: 16rem;
       object-fit: cover;
     }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0ms !important;
+        transition-duration: 0ms !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-gray-100 min-h-screen p-4 sm:p-8">
-  <div class="max-w-7xl mx-auto">
-    <header class="mb-8">
-      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">CSV Directory</h1>
-      <p class="text-lg text-gray-600">Upload your CSV file to view and search contacts.</p>
-    </header>
+  <header class="mb-8">
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">CSV Directory</h1>
+    <p class="text-lg text-gray-700">Upload your CSV file to view and search contacts.</p>
+  </header>
 
-    <div class="bg-white p-6 rounded-lg shadow-md mb-8 sticky top-4 z-10">
+  <main class="max-w-7xl mx-auto" aria-label="Contact viewer main content">
+    <section class="bg-white p-6 rounded-lg shadow-md mb-8 sticky top-4 z-10" aria-labelledby="upload-section">
+      <h2 id="upload-section" class="sr-only">Upload and Search Controls</h2>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <label for="csv-upload" class="block text-sm font-medium text-gray-700 mb-1">Upload CSV File</label>
-          <input type="file" id="csv-upload" accept=".csv" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold">
-          <p class="text-xs text-gray-500 mt-1">Tip: Save your Excel file as a .csv first.</p>
+          <label for="csv-upload" class="block text-sm font-medium text-gray-900 mb-1">Upload CSV File</label>
+          <input type="file" id="csv-upload" accept=".csv"
+            class="block w-full text-sm text-gray-800 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold"
+            aria-describedby="upload-tip" />
+          <p id="upload-tip" class="text-xs text-gray-600 mt-1">Tip: Save your Excel file as a .csv first.</p>
         </div>
         <div class="w-full sm:w-1/2 lg:w-1/3">
-          <label for="search-box" class="block text-sm font-medium text-gray-700 mb-1">Search Contacts</label>
-          <input type="search" id="search-box" placeholder="Search by name, email, etc..." class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <label for="search-box" class="block text-sm font-medium text-gray-900 mb-1">Search Contacts</label>
+          <input type="search" id="search-box" placeholder="Search by name, email, etc..."
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-900"
+            aria-label="Search contacts" />
         </div>
       </div>
-    </div>
+    </section>
 
-    <div id="contacts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      <div id="initial-message" class="col-span-full text-center py-12">
-        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l-3 3m3-3l3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.333-2.333 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-        </svg>
-        <h3 class="mt-2 text-xl font-semibold text-gray-900">Upload your file</h3>
-        <p class="mt-1 text-base text-gray-500">Your contact cards will appear here.</p>
+    <section id="contacts-section" aria-live="polite" aria-label="Contacts list">
+      <div id="contacts-container"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <p id="initial-message" class="col-span-full text-center py-12" role="status">
+          <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 16.5V9.75m0 0l-3 3m3-3l3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.333-2.333 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+          </svg>
+          <span class="block mt-2 text-xl font-semibold text-gray-900">Upload your file</span>
+          <span class="block mt-1 text-base text-gray-700">Your contact cards will appear here.</span>
+        </p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
     const fileUpload = document.getElementById('csv-upload');
@@ -82,7 +98,7 @@
         const csvText = e.target.result;
         allContacts = parseCSV(csvText);
         displayContacts(allContacts);
-        searchBox.value = '';
+        searchBox.focus();
       };
       reader.readAsText(file);
     });
@@ -90,11 +106,11 @@
     searchBox.addEventListener('input', (event) => {
       const searchTerm = event.target.value.toLowerCase();
       if (!allContacts.length) return;
-      const filteredContacts = allContacts.filter(contact => {
-        return Object.values(contact).some(value =>
+      const filteredContacts = allContacts.filter(contact =>
+        Object.values(contact).some(value =>
           String(value).toLowerCase().includes(searchTerm)
-        );
-      });
+        )
+      );
       displayContacts(filteredContacts);
     });
 
@@ -136,7 +152,8 @@
         return contacts;
       } catch (error) {
         console.error("Error parsing CSV:", error);
-        contactsContainer.innerHTML = '<p class="text-red-500 col-span-full">Error: Could not parse CSV file. Please check the file format.</p>';
+        contactsContainer.innerHTML =
+          '<p role="alert" class="text-red-600 col-span-full text-center font-semibold">Error: Could not parse CSV file. Please check the file format.</p>';
         return [];
       }
     }
@@ -156,22 +173,19 @@
 
     function getIconForField(key) {
       const lowerKey = key.toLowerCase();
-      if (lowerKey.includes('phone') || lowerKey.includes('mobile')) {
-        return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.211-.998-.582-1.36-1.124-1.124-2.83-1.124-3.955 0l-1.12 1.12c-1.253 1.253-3.276 1.253-4.529 0l-1.12-1.12c-1.124-1.124-1.124-2.83 0-3.955l1.12-1.12c1.253-1.253 1.253-3.276 0-4.529l-1.12-1.12c-1.124-1.124-2.83-1.124-3.955 0L3.13 4.87C1.905 6.095 1.905 7.97 3.13 9.195l.002.002z" transform="scale(0.8) translate(3, 3)" /></svg>`;
-      }
-      if (lowerKey.includes('email')) {
-        return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.125 1.964l-7.5 4.5a2.25 2.25 0 01-2.25 0l-7.5-4.5A2.25 2.25 0 013 6.993v-.243" /></svg>`;
-      }
-      if (lowerKey.includes('department')) {
-        return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M8.25 21h7.5M12 3v18M12 21h-1.5m1.5 0h1.5M4.5 12h15m-15 0h-1.5m1.5 0h1.5" /></svg>`;
-      }
-      return `<svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+      if (lowerKey.includes('phone') || lowerKey.includes('mobile'))
+        return `<svg class="w-4 h-4 text-gray-500 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.211-.998-.582-1.36-1.124-1.124-2.83-1.124-3.955 0l-1.12 1.12c-1.253 1.253-3.276 1.253-4.529 0l-1.12-1.12c-1.124-1.124-1.124-2.83 0-3.955l1.12-1.12c1.253-1.253 1.253-3.276 0-4.529l-1.12-1.12c-1.124-1.124-2.83-1.124-3.955 0L3.13 4.87C1.905 6.095 1.905 7.97 3.13 9.195l.002.002z" /></svg>`;
+      if (lowerKey.includes('email'))
+        return `<svg class="w-4 h-4 text-gray-500 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0v.243a2.25 2.25 0 01-1.125 1.964l-7.5 4.5a2.25 2.25 0 01-2.25 0l-7.5-4.5A2.25 2.25 0 013 6.993v-.243" /></svg>`;
+      if (lowerKey.includes('department'))
+        return `<svg class="w-4 h-4 text-gray-500 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M8.25 21h7.5M12 3v18" /></svg>`;
+      return `<svg class="w-4 h-4 text-gray-500 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
     }
 
     function displayContacts(contacts) {
       contactsContainer.innerHTML = '';
       if (contacts.length === 0 && allContacts.length > 0) {
-        contactsContainer.innerHTML = '<p class="text-gray-600 col-span-full text-center">No contacts match your search.</p>';
+        contactsContainer.innerHTML = '<p role="status" class="text-gray-700 col-span-full text-center">No contacts match your search.</p>';
         return;
       }
       if (contacts.length === 0) {
@@ -183,41 +197,42 @@
       const pictureField = 'Picture';
       const fieldsToShow = ['Department', 'Matric Number', 'Phone Number', 'Email Address', 'Business Idea', 'Goals', 'Why', 'Want'];
 
-      contacts.forEach(contact => {
-        const card = document.createElement('div');
-        card.className = 'bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transform hover:scale-105 transition-transform duration-200 ease-in-out';
-        let cardHTML = '';
+      contacts.forEach((contact, index) => {
+        const article = document.createElement('article');
+        article.className = 'bg-white shadow-lg rounded-lg overflow-hidden flex flex-col focus:ring-2 focus:ring-indigo-500 focus:outline-none transform hover:scale-105 transition-transform duration-200 ease-in-out';
+        article.setAttribute('tabindex', '0');
+        article.setAttribute('aria-labelledby', `contact-name-${index}`);
 
         const gdriveLink = contact[pictureField];
         const embedUrl = convertGoogleDriveLink(gdriveLink);
+        let cardHTML = '';
 
         if (embedUrl) {
-          cardHTML += `<img src="${embedUrl}" alt="${contact[nameField] || 'Profile Picture'}" class="card-image" onerror="this.parentElement.innerHTML = this.parentElement.nextElementSibling.innerHTML; this.remove();">
-          <div class="hidden">
-            <div class="card-image image-placeholder">
-              <svg class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" /></svg>
-            </div>
-          </div>`;
+          cardHTML += `<img src="${embedUrl}" alt="Profile picture of ${contact[nameField] || 'unknown contact'}" class="card-image" onerror="this.setAttribute('aria-label','No profile picture available'); this.removeAttribute('src'); this.classList.add('image-placeholder');">`;
         } else {
-          cardHTML += `<div class="card-image image-placeholder">
-            <svg class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" /></svg>
+          cardHTML += `<div class="card-image image-placeholder" role="img" aria-label="No profile picture available">
+            <svg class="w-20 h-20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" />
+            </svg>
           </div>`;
         }
 
         const name = contact[nameField] || 'No Name';
-        cardHTML += `<div class="p-6"><h2 class="text-2xl font-bold text-indigo-700 mb-4 truncate" title="${name}">${name}</h2><div class="space-y-3">`;
+        cardHTML += `<div class="p-6">
+          <h3 id="contact-name-${index}" class="text-2xl font-bold text-indigo-700 mb-4 truncate" title="${name}">${name}</h3>
+          <div class="space-y-3">`;
         fieldsToShow.forEach(key => {
           const value = contact[key];
           if (value) {
             const icon = getIconForField(key);
-            cardHTML += `<div class="flex items-start">${icon}<div class="w-full overflow-hidden"><p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">${key}</p><p class="text-sm text-gray-900 break-words">${value}</p></div></div>`;
+            cardHTML += `<div class="flex items-start">${icon}<div class="w-full overflow-hidden"><p class="text-xs font-semibold text-gray-700 uppercase tracking-wide">${key}</p><p class="text-sm text-gray-900 break-words">${value}</p></div></div>`;
           }
         });
-        cardHTML += `</div></div></div>`;
-        card.innerHTML = cardHTML;
-        contactsContainer.appendChild(card);
+        cardHTML += `</div></div>`;
+        article.innerHTML = cardHTML;
+        contactsContainer.appendChild(article);
       });
     }
   </script>
 </body>
-          </html>            
+</html>
